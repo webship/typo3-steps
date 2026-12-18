@@ -2,6 +2,10 @@
 
 # typo3-steps
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/typo3-steps) · [GitHub](https://github.com/webship/typo3-steps) · [Issues](https://github.com/webship/typo3-steps/issues) · [Releases](https://github.com/webship/typo3-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/typo3-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing TYPO3 sites with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser
 automation harness built on Playwright and Cucumber-js.
@@ -217,8 +221,12 @@ suite deletes stay in the Recycler.
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/typo3-steps
+npm install --save-dev webship-js @webship-js/typo3-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-typo3`](https://webship.co/docs/webship-workspace/1.0.x/plugins/typo3) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-typo3#install).
 
 ## Quick start
 
@@ -282,6 +290,17 @@ vendor/bin/typo3 backend:user:create --username=editor --password='...' --email=
 The steps log in through the login form of `/typo3`. An account with
 multi-factor authentication stops at the code form, which the steps do not
 fill in; use accounts without it for automated tests.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of TYPO3 (the build makes them with its own tools).
+
+| User | Role in TYPO3 | What they can do |
+| --- | --- | --- |
+| `admin` | admin (+ system maintainer) | Everything in the backend |
+| `editor` | backend user group (custom, e.g. Editors) | Pages and content the group allows |
+
+Roles as TYPO3 documents them: https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/Administration/UserManagement/BackendPrivileges/Index.html
 
 ## Test users
 
